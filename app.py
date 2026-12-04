@@ -5,9 +5,13 @@ from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
+
 templates = Jinja2Templates(directory="templates")
+
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
 con = sqlite3.connect("word.db")
+
 con.execute(
         """
     CREATE TABLE IF NOT EXISTS word (
@@ -17,12 +21,14 @@ con.execute(
     )"""
     )
 con.close()
+
 @app.get("/")
 def index(request: Request):
     con = sqlite3.connect("word.db")
     words = con.execute("SELECT * FROM word").fetchall()
     con.close()
     return templates.TemplateResponse(request=request, name="index.html", context={"words": words})
+
 @app.post("/word")
 def create_qa(question: str = Form()):
     con = sqlite3.connect("word.db")
