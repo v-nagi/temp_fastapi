@@ -27,7 +27,12 @@ def index(request: Request):
     con = sqlite3.connect("word.db")
     words = con.execute("SELECT * FROM word").fetchall()
     con.close()
-    return templates.TemplateResponse(request=request, name="index.html", context={"words": words})
+    return templates.TemplateResponse(
+            request=request,
+            name="index.html",
+            context={"words": words
+                    },
+    )
 
 @app.post("/word")
 def create_qa(question: str = Form()):
